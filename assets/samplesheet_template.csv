@@ -1,0 +1,2 @@
+sample_id,variants_expression,binding_predictions,purecn_path
+SAMPLE_001,/path/to/output.csv,/path/to/pipeline_results/predictions.tsv,/path/to/SAMPLE_001_CCF.vcf.gz

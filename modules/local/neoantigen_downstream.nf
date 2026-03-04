@@ -1,0 +1,25 @@
+process NEOANTIGEN_DOWNSTREAM {
+    tag "$sample_id"
+    label 'process_medium'
+
+    conda "${moduleDir}/../../environment.yml"
+
+    container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
+        "oras://community.wave.seqera.io/library/pandas_seaborn_scikit-learn_mygene:latest" :
+        "community.wave.seqera.io/library/pandas_seaborn_scikit-learn_mygene:latest" }"
+
+    input:
+    tuple val(sample_id), path(variants_expression), path(binding_predictions)
+
+    output:
+    tuple val(sample_id), path("${sample_id}/merged_df_final2.csv"), emit: merged_df
+    path "${sample_id}/*.csv",                                        emit: csvs
+    path "${sample_id}/*.png",                                        emit: plots, optional: true
+
+    script:
+    """
+    printf 'sample_id,variants_expression,binding_predictions,outdir\\n' > samplesheet.csv
+    printf '${sample_id},${variants_expression},${binding_predictions},.\\n' >> samplesheet.csv
+    neoantigen_downstream.py --samplesheet samplesheet.csv
+    """
+}
