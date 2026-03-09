@@ -2,6 +2,8 @@ process NEOANTIGEN_DOWNSTREAM {
     tag "$sample_id"
     label 'process_medium'
 
+    publishDir "${params.outdir}/neoantigen_downstream", mode: 'copy'
+
     conda "${moduleDir}/../../environment.yml"
 
     container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?

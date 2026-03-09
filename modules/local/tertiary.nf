@@ -2,6 +2,8 @@ process TERTIARY {
     tag "$sample_id"
     label 'process_low'
 
+    publishDir "${params.outdir}/tertiary", mode: 'copy'
+
     conda "${moduleDir}/../../environment.yml"
 
     container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
