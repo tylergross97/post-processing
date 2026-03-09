@@ -5,8 +5,8 @@ process NEOANTIGEN_DOWNSTREAM {
     conda "${moduleDir}/../../environment.yml"
 
     container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
-        "oras://community.wave.seqera.io/library/pandas_seaborn_scikit-learn_mygene:latest" :
-        "community.wave.seqera.io/library/pandas_seaborn_scikit-learn_mygene:latest" }"
+        "oras://community.wave.seqera.io/library/python_pandas_numpy_matplotlib_pruned:a0f64479063f7592" :
+        "community.wave.seqera.io/library/python_pandas_numpy_matplotlib_pruned:a0f64479063f7592" }"
 
     input:
     tuple val(sample_id), path(variants_expression), path(binding_predictions)
